@@ -8,8 +8,12 @@ export default function Footer() {
           <Typography className="text-xs text-white">사용문의 및 건의사항</Typography>
           <Typography className="text-xs text-white">
             {`Threads: `}
-            <a href="https://www.threads.com/@neostom432" target="_blank" rel="noopener noreferrer">
-              <span className="text-neutral-900 hover:text-neutral-700">@neostom432</span>
+            <a
+              href="https://www.threads.com/@chill_deckii"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span className="text-neutral-900 hover:text-neutral-700">@chill_deckii</span>
             </a>
           </Typography>
         </div>

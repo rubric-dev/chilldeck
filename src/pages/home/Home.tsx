@@ -54,7 +54,7 @@ export default function Home() {
               Email
             </a>
             <a
-              href="https://www.threads.com/@neostom432"
+              href="https://www.threads.com/@chill_deckii"
               className="text-xl font-semibold"
               target="_blank"
               rel="noopener noreferrer"
