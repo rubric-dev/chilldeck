@@ -5,6 +5,8 @@ import SplitText from "src/components/SplitText";
 import { Button } from "@material-tailwind/react";
 import Footer from "src/components/Footer";
 
+import holdAndScrollVideo from "src/assets/hold_and_scroll.mp4";
+
 interface VideoPosition {
   x: number;
   y: number;
@@ -39,12 +41,16 @@ const StaticHeader = React.memo(function StaticHeader() {
         textAlign="center"
         onLetterAnimationComplete={() => {}}
       />
+
       <p className="text-neutral-500 mt-1">
-        짧은 영상을 4:5 피드 영역에 배치하고 프레임을 추출해 인스타그램 캐러셀로 올릴 이미지를
-        만듭니다.
+        {`점을 잡고 드래그하면 내 피드가 살아 움직일 거에요. 가지고 있는 짧은 영상을 흥미로운 피드로 전환해보세요.`}
       </p>
-      <div className="text-xs text-neutral-500 space-y-1 mt-3">
-        <p>
+      <div className="text-xs text-neutral-500 flex flex-col mt-6">
+        <p className="">
+          짧은 영상을 4:5 피드 영역에 배치하고 프레임을 추출해 인스타그램 캐러셀로 올릴 이미지를
+          만듭니다.
+        </p>
+        <p className="mt-2">
           팁: 4:5 비율의 피드 이미지로 추출됩니다. 영상을 적절한 위치에 배치하고 프레임을
           추출하세요.
         </p>
@@ -699,6 +705,20 @@ const VideoFeedPlacement: React.FC = () => {
       }}
     >
       <div ref={pageContainerRef} className="w-full max-w-4xl px-4 md:px-9 py-6 mx-auto">
+        <div className="relative w-full overflow-hidden bg-[#000000] mb-10 rounded-xl">
+          <div className="pt-[56.25%]" />
+          {
+            <video
+              className="absolute inset-0 h-full w-full object-cover"
+              src={holdAndScrollVideo}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="auto"
+            />
+          }
+        </div>
         <StaticHeader />
 
         {/* Upload */}
@@ -964,7 +984,7 @@ const VideoFeedPlacement: React.FC = () => {
           {extractedFrames.length > 0 ? (
             <div>
               {/* 큰 미리보기 영역 */}
-              <div className="mb-8">
+              <div className="mb-8 max-w-xl mx-auto">
                 <div className="text-sm text-neutral-500 mb-4">
                   인스타그램 미리보기 ({extractedFrames.length} 장)
                 </div>
