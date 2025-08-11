@@ -89,6 +89,7 @@ const Item = ({ item }: ItemProps) => {
   const { title, description, video, type, code, isPlaceholder } = item;
 
   const handleClick = () => {
+    if (isPlaceholder) return;
     navigate(`/deck/${code}`);
   };
 
